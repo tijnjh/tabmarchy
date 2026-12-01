@@ -1,0 +1,365 @@
+/* omarchy.org's language: mono body, geist for display text, radius 0,
+   1px border-subtle lines, max-w-6xl container. theme tokens come from
+   src/themes.js and are set on :root by src/boot.js */
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: block;
+  font-weight: 100 800;
+  src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: block;
+  font-weight: 100 800;
+  src: url("../fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-display: block;
+  font-weight: 100 900;
+  src: url("../fonts/geist-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-display: block;
+  font-weight: 100 900;
+  src: url("../fonts/geist-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  background: var(--bg);
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.6 var(--mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--sel);
+  color: var(--fg-bright);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* header bar */
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg-bright);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mark {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background: var(--accent);
+  mask: url("../icons/glyph.svg") center / contain no-repeat;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  background: none;
+  border: 0;
+  color: var(--fg);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+
+.btn:hover {
+  background: var(--surface-2);
+  color: var(--fg-bright);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* wallpaper band */
+
+.hero {
+  flex: none;
+  height: 280px;
+  background: var(--bg-deep) center / cover no-repeat;
+  border-block: 1px solid var(--line);
+}
+
+/* bookmarks bar, top level only */
+
+.marks {
+  flex: 1;
+  padding: 24px 0 32px;
+  background: var(--bg-deep);
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  column-gap: 32px;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  border-top: 1px solid var(--line);
+  color: var(--fg-bright);
+  font-size: 14px;
+  transition: color 150ms ease-out;
+}
+
+.links img {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.links .title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.links svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 150ms ease-out, translate 150ms ease-out;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  color: var(--accent-text);
+}
+
+.links a:hover svg,
+.links a:focus-visible svg {
+  opacity: 1;
+  translate: 2px 0;
+}
+
+.links .empty {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  color: var(--fg-dim);
+  font-size: 14px;
+}
+
+/* picker: the site's theme picker, a deck of slanted cards */
+
+.picker {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.picker[hidden] {
+  display: none;
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.deck {
+  position: relative;
+  width: min(68vw, 46rem);
+  aspect-ratio: 1800 / 1012;
+  pointer-events: none;
+}
+
+.card {
+  --b: 1px;
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: #71717a;
+  clip-path: polygon(2.5% 0, 100% 0, 97.5% 100%, 0 100%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.card.front {
+  --b: 3px;
+  background: var(--accent);
+}
+
+.card .in {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  clip-path: polygon(
+    calc(2.5% + var(--b)) var(--b),
+    calc(100% - var(--b)) var(--b),
+    calc(97.5% - var(--b)) calc(100% - var(--b)),
+    var(--b) calc(100% - var(--b))
+  );
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+  user-select: none;
+}
+
+.card:hover img {
+  filter: brightness(0.78);
+}
+
+.card.front img {
+  filter: none;
+}
+
+.label {
+  position: relative;
+  margin-top: 6px;
+  padding: 12px 16px 0;
+  background: none;
+  border: 0;
+  text-align: center;
+  cursor: pointer;
+}
+
+.label b {
+  display: block;
+  color: #fff;
+  font: 600 24px/1.3 var(--sans);
+  letter-spacing: -0.02em;
+  -webkit-text-stroke: 2px #000;
+  paint-order: stroke fill;
+}
+
+.label span {
+  color: rgb(255 255 255 / 0.7);
+  font-size: 12px;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.nav:hover {
+  background: var(--surface-2);
+}
+
+.nav svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav.prev {
+  left: 24px;
+}
+
+.nav.next {
+  right: 24px;
+}

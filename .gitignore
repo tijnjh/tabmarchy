@@ -1,0 +1,10 @@
+# layout mockups from the design phase; they use the omarchy logo
+designs/
+
+# packed extension and its signing key: never commit the key
+*.crx
+*.pem
+*.zip
+
+__pycache__/
+.DS_Store

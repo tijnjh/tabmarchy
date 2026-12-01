@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Tab</title>
+<link rel="stylesheet" href="css/newtab.css">
+<script src="src/themes.js"></script>
+<script src="src/boot.js"></script>
+<script type="module" src="src/newtab.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="wrap">
+      <span class="brand"><i class="mark"></i>tabmarchy</span>
+      <div class="actions">
+        <button class="btn" type="button" id="open-theme" title="Theme">
+          <svg><use href="#i-palette"/></svg><span id="theme-name"></span>
+        </button>
+        <button class="btn" type="button" id="open-wall" title="Wallpaper">
+          <svg><use href="#i-image"/></svg><span id="wall-pos"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero" id="hero"></div>
+
+  <main class="marks">
+    <div class="wrap">
+      <ul class="links" id="links"></ul>
+    </div>
+  </main>
+
+  <div class="picker" id="picker" role="dialog" aria-modal="true" tabindex="-1" hidden>
+    <div class="dim" data-close></div>
+    <div class="deck" id="deck"></div>
+    <button class="label" type="button" id="label"><b></b><span></span></button>
+    <button class="nav prev" type="button" id="prev" aria-label="Previous"><svg><use href="#i-left"/></svg></button>
+    <button class="nav next" type="button" id="next" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+  </div>
+</body>
+</html>

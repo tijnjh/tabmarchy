@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "tabmarchy",
+  "version": "0.1.0",
+  "description": "Unofficial Omarchy-style new tab: your bookmarks bar under your theme's wallpaper.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": ["bookmarks", "favicon", "storage"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
