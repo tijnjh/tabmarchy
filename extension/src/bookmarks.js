@@ -18,6 +18,45 @@ export async function barLinks() {
     .filter((node) => node.url && !node.url.startsWith("javascript:"));
 }
 
+const DAY = 24 * 60 * 60 * 1000;
+
+// "https://www.github.com/x" -> "github.com". null for anything but a web page
+function siteOf(url) {
+  try {
+    const { protocol, host } = new URL(url);
+    return /^https?:$/.test(protocol) ? host.replace(/^www\./, "") : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * the sites visited most, minus the ones already in the bar. counted from
+ * history rather than chrome.topSites, which only holds what the browser's own
+ * new tab page tracks and stayed empty in brave
+ */
+export async function mostVisited(bar, count) {
+  const now = Date.now();
+  const history = await chrome.history.search({ text: "", startTime: now - 90 * DAY, maxResults: 5000 });
+  const taken = new Set(bar.map((node) => siteOf(node.url)));
+  const sites = new Map();
+
+  for (const item of history) {
+    const site = siteOf(item.url);
+    if (!site || taken.has(site)) continue;
+
+    const { origin, pathname } = new URL(item.url);
+    const entry = sites.get(site) ?? { url: `${origin}/`, title: "", score: 0 };
+
+    // a visit counts half as much for every two weeks since the page was last seen
+    entry.score += item.visitCount * 0.5 ** ((now - item.lastVisitTime) / (14 * DAY));
+    if (pathname === "/" && item.title) entry.title = item.title;
+    sites.set(site, entry);
+  }
+
+  return [...sites.values()].sort((a, b) => b.score - a.score).slice(0, count);
+}
+
 function favicon(url) {
   const src = new URL(chrome.runtime.getURL("/_favicon/"));
   src.searchParams.set("pageUrl", url);
@@ -44,12 +83,12 @@ function arrow() {
   return svg;
 }
 
-export function render(list, links) {
+export function render(list, links, emptyText) {
   if (!links.length) {
     const empty = document.createElement("li");
     empty.className = "empty";
-    empty.textContent = "your bookmarks bar is empty";
-    list.replaceChildren(empty);
+    empty.textContent = emptyText;
+    list.replaceChildren(...(emptyText ? [empty] : []));
     return;
   }
 

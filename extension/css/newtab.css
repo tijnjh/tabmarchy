@@ -170,13 +170,24 @@ button {
   border-block: 1px solid var(--line);
 }
 
-/* bookmarks bar, top level only */
+/* favorites (the bookmarks bar, top level only), then the most visited sites */
 
 .marks {
   flex: 1;
   padding: 24px 0 32px;
   background: color-mix(in srgb, var(--bg-deep) 75%, transparent);
   backdrop-filter: blur(24px);
+}
+
+.marks section + section {
+  margin-top: 32px;
+}
+
+.heading {
+  margin: 0 0 8px;
+  color: var(--fg-dim);
+  font-size: 13px;
+  font-weight: 400;
 }
 
 .links {

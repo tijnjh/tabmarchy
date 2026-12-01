@@ -6,7 +6,8 @@ tabmarchy is an unofficial project. It is not affiliated with or endorsed by Oma
 
 - all 24 Omarchy themes, palettes taken from [omacom/omarchy](https://github.com/omacom/omarchy)
 - full-res wallpapers from [tijnjh/omarchy-wallpapers](https://github.com/tijnjh/omarchy-wallpapers); the wallpaper picker only shows the current theme's wallpapers, and each theme remembers its pick
-- links directly in the bookmarks bar, with favicons; folders and bookmarklets are hidden
+- favorites: the links directly in the bookmarks bar, with favicons; folders and bookmarklets are hidden
+- most visited: under the favorites, the 12 sites you visit most, counted from your history (recent visits weigh more), minus the ones already in favorites
 
 ## Install
 
@@ -21,7 +22,7 @@ tabmarchy is an unofficial project. It is not affiliated with or endorsed by Oma
 | page | `extension/newtab.html`, `extension/css/newtab.css` |
 | theme before first paint | `extension/src/boot.js` (reads the last theme from `localStorage`) |
 | settings | `extension/src/settings.js`: `{ theme, walls }` in `chrome.storage.sync`, so they follow you across browsers you're signed in to |
-| bookmarks | `extension/src/bookmarks.js`: the bar's top-level links, re-rendered live when bookmarks change. Arrow keys move through the grid in all four directions |
+| bookmarks | `extension/src/bookmarks.js`: the bar's top-level links and the most visited sites, re-rendered live when bookmarks change. Arrow keys move through both grids as one, in all four directions |
 | wallpapers | `extension/src/wallpaper.js`: each one is downloaded once, shrunk to your screen width, and kept in IndexedDB (the 12 most recent). A 640px thumbnail stands in until the first download finishes |
 | pickers | `extension/src/picker.js`: the omarchy.org theme picker, a deck of slanted cards. Arrow keys browse, Enter picks, Esc closes |
 | palettes and wallpaper list | `extension/src/themes.js`, generated |

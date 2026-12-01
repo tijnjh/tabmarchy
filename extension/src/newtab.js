@@ -6,6 +6,7 @@ import * as wallpaper from "./wallpaper.js";
 const { themes, walls } = globalThis.TABMARCHY;
 const ids = Object.keys(themes);
 const $ = (id) => document.getElementById(id);
+const FREQUENT = 12;
 
 const links = bookmarks.barLinks();
 let settings = await store.load();
@@ -72,10 +73,23 @@ store.watch((next) => {
 
 apply();
 
-const list = $("links");
-const refresh = async () => bookmarks.render(list, await bookmarks.barLinks());
+const favorites = $("favorites");
+const frequent = $("frequent");
 
-bookmarks.render(list, await links);
-bookmarks.openPrivileged(list);
-bookmarks.arrowKeys([list]);
-bookmarks.watch(refresh);
+async function showLinks(bar) {
+  bookmarks.render(favorites, bar, "your bookmarks bar is empty");
+
+  const often = await bookmarks.mostVisited(bar, FREQUENT).catch((err) => {
+    console.warn("tabmarchy: could not read the most visited sites", err);
+    return [];
+  });
+
+  bookmarks.render(frequent, often);
+  frequent.closest("section").hidden = !often.length;
+}
+
+bookmarks.openPrivileged(favorites);
+bookmarks.openPrivileged(frequent);
+bookmarks.arrowKeys([favorites, frequent]);
+bookmarks.watch(async () => showLinks(await bookmarks.barLinks()));
+await showLinks(await links);
