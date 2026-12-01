@@ -18,7 +18,7 @@ function apply() {
   store.paint(settings);
   $("theme-name").textContent = themes[theme].name;
   $("wall-pos").textContent = `${list.indexOf(file) + 1} / ${list.length}`;
-  wallpaper.show($("hero"), theme, file);
+  wallpaper.show($("scene"), theme, file);
 }
 
 function update(next) {

@@ -155,12 +155,18 @@ button {
   height: 18px;
 }
 
-/* wallpaper band */
+/* wallpaper: pinned to the window, clear in the band, frosted under the bookmarks */
+
+.scene {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-deep) center / cover no-repeat fixed;
+}
 
 .hero {
   flex: none;
   height: 280px;
-  background: var(--bg-deep) center / cover no-repeat;
   border-block: 1px solid var(--line);
 }
 
@@ -169,7 +175,8 @@ button {
 .marks {
   flex: 1;
   padding: 24px 0 32px;
-  background: var(--bg-deep);
+  background: color-mix(in srgb, var(--bg-deep) 75%, transparent);
+  backdrop-filter: blur(24px);
 }
 
 .links {
