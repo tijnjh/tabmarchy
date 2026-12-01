@@ -93,6 +93,48 @@ export function openPrivileged(list) {
   list.addEventListener("auxclick", open);
 }
 
+/**
+ * arrow keys move through the grids as if they were one: sideways in reading
+ * order, up and down by a row, straight across from one grid into the next
+ */
+export function arrowKeys(lists) {
+  document.addEventListener("keydown", (e) => {
+    if (!e.key.startsWith("Arrow") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+    // every grid cut into its rows as laid out, top to bottom
+    const rows = lists.flatMap((list) => {
+      const items = [...list.querySelectorAll("a")];
+      const columns = getComputedStyle(list).gridTemplateColumns.split(" ").length;
+      return Array.from({ length: Math.ceil(items.length / columns) }, (_, i) =>
+        items.slice(i * columns, (i + 1) * columns),
+      );
+    });
+
+    const items = rows.flat();
+    const at = items.indexOf(document.activeElement);
+
+    // from nothing focused, an arrow enters the grid. elsewhere (header, picker) arrows keep their own job
+    if (!items.length || (at === -1 && document.activeElement !== document.body)) return;
+    e.preventDefault();
+
+    if (at === -1) return items[0].focus();
+
+    const row = rows.findIndex((r) => r.includes(document.activeElement));
+    const column = rows[row].indexOf(document.activeElement);
+    // a row can be shorter than the one it's entered from: land on its last link
+    const sameColumn = (r) => r && r[Math.min(column, r.length - 1)];
+
+    const next = {
+      ArrowLeft: items[at - 1],
+      ArrowRight: items[at + 1],
+      ArrowUp: sameColumn(rows[row - 1]),
+      ArrowDown: sameColumn(rows[row + 1]),
+    }[e.key];
+
+    next?.focus();
+  });
+}
+
 export function watch(fn) {
   let timer;
 

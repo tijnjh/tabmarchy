@@ -77,4 +77,5 @@ const refresh = async () => bookmarks.render(list, await bookmarks.barLinks());
 
 bookmarks.render(list, await links);
 bookmarks.openPrivileged(list);
+bookmarks.arrowKeys([list]);
 bookmarks.watch(refresh);

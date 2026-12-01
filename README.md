@@ -21,7 +21,7 @@ tabmarchy is an unofficial project. It is not affiliated with or endorsed by Oma
 | page | `extension/newtab.html`, `extension/css/newtab.css` |
 | theme before first paint | `extension/src/boot.js` (reads the last theme from `localStorage`) |
 | settings | `extension/src/settings.js`: `{ theme, walls }` in `chrome.storage.sync`, so they follow you across browsers you're signed in to |
-| bookmarks | `extension/src/bookmarks.js`: the bar's top-level links, re-rendered live when bookmarks change |
+| bookmarks | `extension/src/bookmarks.js`: the bar's top-level links, re-rendered live when bookmarks change. Arrow keys move through the grid in all four directions |
 | wallpapers | `extension/src/wallpaper.js`: each one is downloaded once, shrunk to your screen width, and kept in IndexedDB (the 12 most recent). A 640px thumbnail stands in until the first download finishes |
 | pickers | `extension/src/picker.js`: the omarchy.org theme picker, a deck of slanted cards. Arrow keys browse, Enter picks, Esc closes |
 | palettes and wallpaper list | `extension/src/themes.js`, generated |
