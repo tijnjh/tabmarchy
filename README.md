@@ -1,48 +1,53 @@
 # tabmarchy
 
-A new tab page for Chromium-based browsers, styled like [omarchy.org](https://omarchy.org): your bookmarks bar under a wallpaper from your chosen Omarchy theme.
+a new tab page for chromium-based browsers in the style of [omarchy.org](https://omarchy.org): your bookmarks bar below a wallpaper from the omarchy theme that you select
 
-tabmarchy is an unofficial project. It is not affiliated with or endorsed by Omarchy or the Omacom Foundation.
+tabmarchy is an unofficial project. it has no affiliation with omarchy or the omacom foundation, and they do not endorse it
 
-- all 24 Omarchy themes, palettes taken from [omacom/omarchy](https://github.com/omacom/omarchy)
-- full-res wallpapers from [tijnjh/omarchy-wallpapers](https://github.com/tijnjh/omarchy-wallpapers); the wallpaper picker only shows the current theme's wallpapers, and each theme remembers its pick
-- favorites: the links directly in the bookmarks bar, with favicons; folders and bookmarklets are hidden
-- most visited: under the favorites, the 12 sites you visit most, counted from your history (recent visits weigh more), minus the ones already in favorites
+- all 24 omarchy themes, with the palettes from [omacom/omarchy](https://github.com/omacom/omarchy)
+- full-resolution wallpapers from [tijnjh/omarchy-wallpapers](https://github.com/tijnjh/omarchy-wallpapers). the wallpaper picker shows only the wallpapers of the current theme, and each theme remembers its selection
+- favorites: the links directly in the bookmarks bar, with favicons. the page hides folders and bookmarklets
+- most visited: below the favorites, the 12 sites that you visit most. the page counts them from your history, gives recent visits more weight and skips the sites that are already in favorites
 
-## Install
+## install
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and pick the `extension/` folder.
-3. Open a new tab. Chrome asks once whether to keep the changed new tab page; keep it.
+1. open `chrome://extensions`
+2. enable **Developer mode**
+3. click **Load unpacked**
+4. select the `extension/` folder
+5. open a new tab. when chrome asks if you want to keep the changed new tab page, keep it
 
-## How it works
+## how it works
 
 | piece | where |
 | --- | --- |
 | page | `extension/newtab.html`, `extension/css/newtab.css` |
-| theme before first paint | `extension/src/boot.js` (reads the last theme from `localStorage`) |
-| settings | `extension/src/settings.js`: `{ theme, walls }` in `chrome.storage.sync`, so they follow you across browsers you're signed in to |
-| bookmarks | `extension/src/bookmarks.js`: the bar's top-level links and the most visited sites, re-rendered live when bookmarks change. Arrow keys move through both grids as one, in all four directions |
-| wallpapers | `extension/src/wallpaper.js`: each one is downloaded once, shrunk to your screen width, and kept in IndexedDB (the 12 most recent). A 640px thumbnail stands in until the first download finishes |
-| pickers | `extension/src/picker.js`: the omarchy.org theme picker, a deck of slanted cards. Arrow keys browse, Enter picks, Esc closes |
-| palettes and wallpaper list | `extension/src/themes.js`, generated |
+| theme before the first paint | `extension/src/boot.js` reads the last theme from `localStorage` |
+| settings | `extension/src/settings.js` keeps `{ theme, walls }` in `chrome.storage.sync`, so your settings sync to all browsers that use your account |
+| bookmarks | `extension/src/bookmarks.js` gets the top-level links of the bookmarks bar and the most visited sites. when a bookmark changes, it renders them again. the arrow keys move through the two grids as one grid, in all four directions |
+| wallpapers | `extension/src/wallpaper.js` downloads each wallpaper one time, shrinks it to the width of your screen and keeps the 12 most recent in `IndexedDB`. until the first download is complete, a 640px thumbnail shows instead |
+| pickers | `extension/src/picker.js`: the theme picker from omarchy.org, a deck of slanted cards. the arrow keys browse, enter selects and esc closes the picker |
+| palettes and wallpaper list | `extension/src/themes.js`, a generated file |
 
-Colours used for text get a readable version wherever the theme's own colour is too faint (`--fg-dim`, `--*-text`): the same hue, only lighter or darker. Borders and fills use the theme's exact colours.
+if a theme colour is too faint for text, the text uses a readable version of that colour (`--fg-dim`, `--*-text`): the same hue, but lighter or darker. borders and fills use the exact theme colours
 
-## Updating themes and wallpapers
+## update the themes and wallpapers
 
 ```sh
 node scripts/gen-themes.ts
 ```
 
-Needs Node 22.18+, which runs TypeScript directly, no build step. It reads both repos' default branches and pins their current commits, so wallpaper URLs never change under a cached copy. Reload the extension afterwards.
+the script needs node 22.18+, which runs typescript directly without a build step. it reads the default branch of the two repos and pins their current commits. thus the wallpaper URLs never change under a cached copy. after you run the script, reload the extension
 
-## Limits
+## limits
 
-- Chromium puts the cursor in the address bar on every new tab; the page can't take it. The pickers work with the mouse, and with the keyboard once open.
-- Favicons come from the browser's own cache: a bookmark you've never visited shows a globe.
-- The first view of each wallpaper needs a network connection. After that it works offline.
+- on each new tab, chromium puts the cursor in the address bar, and the page cant take it. the pickers work with the mouse. after a picker opens, they also work with the keyboard
+- the favicons come from the browser cache. a bookmark that you never visited shows a globe
+- each wallpaper needs a network connection the first time it shows. after that, it works offline
 
-## Credits
+## credits
 
-Fonts: JetBrains Mono and Geist (SIL OFL 1.1, see `extension/fonts/`). Palettes: omacom/omarchy (MIT). Wallpapers belong to their artists; the extension doesn't bundle any, it downloads them from the wallpaper repo. Omarchy is a pending trademark of the Omacom Foundation.
+- fonts: jetbrains mono and geist (SIL OFL 1.1, see `extension/fonts/`)
+- palettes: omacom/omarchy (MIT)
+- the wallpapers belong to their artists. the extension does not include them. it downloads them from the wallpaper repo
+- omarchy is a pending trademark of the omacom foundation
