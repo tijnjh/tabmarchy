@@ -51,3 +51,7 @@ the script needs node 22.18+, which runs typescript directly without a build ste
 - palettes: omacom/omarchy (MIT)
 - the wallpapers belong to their artists. the extension does not include them. it downloads them from the wallpaper repo
 - omarchy is a pending trademark of the omacom foundation
+
+## privacy
+
+tabmarchy collects no data. see [PRIVACY.md](PRIVACY.md)

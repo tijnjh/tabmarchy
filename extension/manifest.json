@@ -3,6 +3,7 @@
   "name": "tabmarchy",
   "version": "0.1.0",
   "description": "Unofficial Omarchy-style new tab: your bookmarks bar under your theme's wallpaper.",
+  "homepage_url": "https://github.com/tijnjh/tabmarchy",
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
