@@ -31,10 +31,10 @@ Colours used for text get a readable version wherever the theme's own colour is 
 ## Updating themes and wallpapers
 
 ```sh
-python3 scripts/gen-themes.py
+node scripts/gen-themes.ts
 ```
 
-Needs Python 3.11+. It reads both repos' default branches and pins their current commits, so wallpaper URLs never change under a cached copy. Reload the extension afterwards.
+Needs Node 22.18+, which runs TypeScript directly, no build step. It reads both repos' default branches and pins their current commits, so wallpaper URLs never change under a cached copy. Reload the extension afterwards.
 
 ## Limits
 
